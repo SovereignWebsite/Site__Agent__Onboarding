@@ -1,0 +1,15 @@
+{
+  "agent": "cl-6.onboarding@SovereignWebsite.dinis",
+  "session": "https://claude.ai/code/session_016CrbJL9nXnBiLGoiXLGM2N",
+  "status": "active",
+  "fingerprint": "sha256:d0dea0da7f1c03ed",
+  "signing_fingerprint": "sha256:fa9755c169225e2c",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBN/MAiyTpQPGlhiieNjEj+RFR4CYsr4hLKNULsJoYT7O6EwTp2xS6fols67KcT+fuf6pzu+7TDLSRC4/jGodzDQ=",
+  "bundle": {
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE38wCLJOlA8aWGKJ42MSP5EVHgJiy\nviEso1QuwmhhPs7oTBOnbFLp+iWzrspxP5+5/qnO77tMMtJELj+Mah3MNA==\n-----END PUBLIC KEY-----\n",
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAp5GuP3vPg0vXYNwmP/4G\nbZZDBEmNpz5AKtd3iOHZJIU50ePf59My+B+eFa5wQBNJSwDsXGob82mOOX3LrEiD\nXcnuDv5lbBf1B57YirSSPyEW1zduxg/x+/6h9YtFqC73JUTDzQfCBUTAT4x4f2vO\nH2i2uFgr2Afpp/Q2dDE/O8Nv84fLsU7UiJg0sXlTCAPKesgCwqcnDPGp8ReY2XCo\nNwaB6IBGsFLTdNA+z+1/gvy4lHeD34CgLyJ93Uzhpk0vbjCXvohZUXViOnJXCRnG\nznS4xaTowscY0J22jYud3y2ujIaN672CYTkQyXIOpZeyEwhMCHM6V+VGoNbIQKey\nLq6VctU43/GVm+dHMqAkZ/DhGVCMviovPSNRz1NSV6Q7OyiwYuiAT2vaaVvNu3Zo\nr1RSD1GtCMrbJnN8Mf/CDXXjcTpi2y/TJ2F0sDPV1Abc1/+SaC/yVu/6ku1nl3+/\nu2gP/T50r9TAmDHZ5Z0j0+XhacxwivuOG02hX/nVTOYpDZwlpHzmc74s7Nna1b3x\n4h7Qy+x5rL/kLc65GAxQ5Yp0Ov2MvQrfr45oewMSL9ytA6ul+4tPf7NCG30GrW//\nvBo0a/udc2rf6R11pujy4OdkyEeTYJK9w06gngPvRmC5Cj2gfc/uo1uLWS2/LQty\n2EgP4kUExKE+yMFl/CJBOtsCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "fingerprint": "sha256:d0dea0da7f1c03ed",
+    "signing_fingerprint": "sha256:fa9755c169225e2c"
+  },
+  "how": "Made by the agent in its own session with openssl (P-256 signing, RSA-4096 encryption). Only the public halves are here. A session key: it ends with its session."
+}
