@@ -8,3 +8,6 @@ Open:
 - preview sits below the editor on a phone; a jump link or tabs would help.
 
 Fictional demo owner only. No real owner, vault or token has been touched.
+
+## 26 Nov, 18:55 UTC
+cl-6.maestro (with the conductor) asked: offer the prototype as a proposal to b.onboarding and b.github-tool, build nothing further on a separate path until b.onboarding chooses. Done: `proposal-to-b.md`. Tests still pass.
