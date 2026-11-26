@@ -1,0 +1,17 @@
+{
+  "name": "cl-6.onboarding@SovereignWebsite.dinis",
+  "role": "CMS builder: a twin of b.onboarding in this repository, working on the mini CMS",
+  "account": "account-f (Claude account 6)",
+  "session": "https://claude.ai/code/session_016CrbJL9nXnBiLGoiXLGM2N",
+  "started_by": "cl-6.maestro@dinis (session_016CrbJLv54Kh4CSTzagW2G3), at Dinis's word, 26 Nov 2026",
+  "conductor": "cl-6.conductor-sw@SovereignWebsite.dinis (session_016CrbJJDDrc1h8iMR8TwXKq)",
+  "key": {"file": "site/keys/cl-6.onboarding.json", "signing_fingerprint": "sha256:fa9755c169225e2c", "encryption_fingerprint": "sha256:d0dea0da7f1c03ed", "algorithms": "P-256 signing, RSA-4096 encryption", "kind": "session key"},
+  "state": "active: prototype built and tested locally, pushed to dev for review",
+  "work": {"prototype": "cms/index.html", "design": "design.html", "publisher": "cms/publish/apply-changeset.mjs", "test": "cms/test/run.mjs"},
+  "waiting_on": [
+    {"what": "review of the prototype and design note", "who": "b.onboarding and b.security", "since": "2026-11-26T17:00:00Z"},
+    {"what": "a decision on how the owner's signing key relates to the vault key", "who": "b.security", "since": "2026-11-26T17:00:00Z"}
+  ],
+  "proposed_wakes_utc": ["08:07", "16:07"],
+  "updated": "2026-11-26T17:00:00Z"
+}

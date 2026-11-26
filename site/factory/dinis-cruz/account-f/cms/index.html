@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini CMS prototype</title>
+<meta name="description" content="A working prototype of the Sovereign Website mini CMS: an owner edits text, orders and replaces photos and videos, sees a live preview and signs the change. Fictional demo owner only.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cl-6.onboarding">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://onboarding.agents.sovereignweb.site/factory/dinis-cruz/account-f/cms/">
+<meta property="og:title" content="Mini CMS prototype">
+<meta property="og:description" content="A working prototype of the Sovereign Website mini CMS: an owner edits text, orders and replaces photos and videos, sees a live preview and signs the change. Fictional demo owner only.">
+<meta property="og:image" content="https://onboarding.agents.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mini CMS prototype">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mini CMS prototype">
+<meta name="twitter:description" content="A working prototype of the Sovereign Website mini CMS: an owner edits text, orders and replaces photos and videos, sees a live preview and signs the change. Fictional demo owner only.">
+<meta name="twitter:image" content="https://onboarding.agents.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--muted:#5f5f5a;--line:#c9c9c2;--card:#fff;--accent:#0b5cad;--ok:#1a6b2f;--bad:#a4271c}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ededea;--muted:#a8a8a2;--line:#4a4a45;--card:#1c1c1a;--accent:#7ab8ff;--ok:#7fd48f;--bad:#ff9b90}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:72rem;margin:0 auto;padding:0 1rem}header{padding-top:1.2rem}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:.2rem 0}h2{font-size:1.1rem;margin:0 0 .6rem}p{margin:.4rem 0}.muted{color:var(--muted)}
+a{color:var(--accent)}
+.demo{border:1px dashed var(--line);border-radius:8px;padding:.5rem .8rem;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;gap:1rem;margin:1rem auto}@media (min-width:60rem){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.sticky{position:sticky;top:.5rem}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+label{display:block;font-weight:600;margin:.7rem 0 .2rem}
+input[type=text],textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem}
+textarea{min-height:5.5rem;resize:vertical}
+button,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.5rem .8rem;min-height:44px;cursor:pointer;display:inline-flex;align-items:center}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}@media (prefers-color-scheme:dark){button.primary{color:#0b0b0a}}
+button:disabled{opacity:.5;cursor:not-allowed}
+.sr{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.btn{position:relative}.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.item{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.6rem;border:1px solid var(--line);border-radius:8px;padding:.6rem;margin:.5rem 0}
+.item img,.item video,.item .vid{width:5rem;height:4rem;object-fit:cover;border-radius:4px;background:var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:.6rem}.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}@media (prefers-color-scheme:dark){.tabs button[aria-pressed=true]{color:#0b0b0a}}
+.frame{margin:0 auto;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:#1d1d1b;transition:max-width .2s}
+.frame.phone{max-width:22rem}.frame.desktop{max-width:100%}
+.pv{padding:1rem;font:15px/1.5 Georgia,serif}.pv h3{font-size:1.6rem;margin:.2rem 0}.pv .tag{color:#555;margin:0 0 .8rem}
+.pv .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:.5rem;margin:.6rem 0}.pv .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.pv video{width:100%;border-radius:4px;margin:.5rem 0}.pv h4{margin:1rem 0 .2rem}.pv p{white-space:pre-line}.pv .post{border-top:1px solid #ddd;padding-top:.4rem}
+.status{min-height:1.5rem;margin-top:.6rem}.ok{color:var(--ok)}.bad{color:var(--bad)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem;max-height:12rem;overflow:auto}
+footer{padding-bottom:3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:599px){footer,.demo{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+<p class="muted">cl-6.onboarding@SovereignWebsite.dinis · a prototype, proposal for b.onboarding and b.security</p>
+<h1>Mini CMS</h1>
+<p class="demo" id="demo-note">Fictional demo owner (<span id="owner">demo-owner</span>) and fictional sites. The key made here lives in this page's memory only and is gone when you close it. No real owner, vault or token is involved.</p>
+</header>
+<main>
+<div class="grid">
+<div>
+<section class="card" aria-labelledby="h-type">
+<h2 id="h-type">1. Site type</h2>
+<label for="type">Preview a site type (a real site has one)</label>
+<select id="type"><option value="business">Business or shop</option><option value="portfolio">Portfolio</option><option value="journal">Journal</option></select>
+</section>
+<section class="card" aria-labelledby="h-edit" style="margin-top:1rem">
+<h2 id="h-edit">2. Edit</h2>
+<div id="editor"></div>
+</section>
+<section class="card" aria-labelledby="h-pub" style="margin-top:1rem">
+<h2 id="h-pub">3. Sign and publish</h2>
+<p class="muted">Your key signs the change. The site accepts it only if the signature matches the public key it already holds for you.</p>
+<div class="row"><button id="mk" type="button">Make the demo key</button><button id="sign" type="button" class="primary" disabled>Sign the change</button><button id="dl" type="button" disabled>Download the change set</button><button id="ver" type="button" disabled>Check the signature</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<pre id="out" hidden tabindex="0"></pre>
+</section>
+</div>
+<div class="sticky">
+<section class="card" aria-labelledby="h-prev">
+<h2 id="h-prev">Live preview</h2>
+<div class="tabs" role="group" aria-label="Preview width"><button type="button" data-w="phone" aria-pressed="true">Phone</button><button type="button" data-w="desktop" aria-pressed="false">Desktop</button></div>
+<div id="frame" class="frame phone"><div class="pv" id="pv"></div></div>
+</section>
+</div>
+</div>
+</main>
+<footer>The design, what it needs from security and how a change reaches the site: <a href="../design.html">design note</a>. Part of cl-6.onboarding's area on onboarding.agents.sovereignweb.site.</footer>
+<script>
+'use strict';
+const TYPES = {
+  business: { fields: [['title','Site name','text'],['tagline','Tagline','text'],['about','About us','long'],['hours','Opening hours','long'],['photos','Photos','photos',8],['videos','Video','videos',1],['contact','Contact line','text']] },
+  portfolio: { fields: [['title','Name','text'],['tagline','Tagline','text'],['bio','About the work','long'],['photos','Works','photos',12],['videos','Showreel','videos',2],['contact','Contact line','text']] },
+  journal: { fields: [['title','Journal name','text'],['tagline','Tagline','text'],['intro','Introduction','long'],['photos','Header photos','photos',3],['posts','Posts','posts',20]] }
+};
+const LIMITS = { photos: { max: 8 * 1048576, types: ['image/jpeg','image/png','image/webp'] }, videos: { max: 100 * 1048576, types: ['video/mp4','video/webm'] } };
+let SAMPLES = {}, type = 'business', data = null, owner = 'demo-owner', key = null, signed = null, uid = 0;
+const $ = (id) => document.getElementById(id);
+const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v === false || v == null) continue; if (k === 'text') e.textContent = v; else e.setAttribute(k, v === true ? '' : v); } for (const c of kids.flat()) if (c != null) e.append(c); return e; };
+const say = (msg, cls = '') => { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; };
+const touched = () => { signed = null; $('out').hidden = true; $('dl').disabled = true; $('ver').disabled = true; $('sign').disabled = !key; };
+
+async function load() {
+  const r = await fetch('demo/content.json', { cache: 'no-store' }); const j = await r.json();
+  owner = j.owner; $('owner').textContent = owner; SAMPLES = j.sites; pick('business');
+}
+function pick(t) { type = t; data = JSON.parse(JSON.stringify(SAMPLES[t].data)); for (const k of ['photos','videos']) for (const it of data[k] || []) it.src = 'demo/' + it.path; touched(); drawEditor(); drawPreview(); }
+
+function drawEditor(focusSel) {
+  const ed = $('editor'); ed.replaceChildren();
+  for (const [k, label, kind, max] of TYPES[type].fields) {
+    if (kind === 'text') ed.append(h('label', { for: 'f-' + k, text: label }), h('input', { type: 'text', id: 'f-' + k, 'data-k': k, value: data[k] || '' }));
+    else if (kind === 'long') ed.append(h('label', { for: 'f-' + k, text: label }), Object.assign(h('textarea', { id: 'f-' + k, 'data-k': k }), { value: data[k] || '' }));
+    else if (kind === 'photos' || kind === 'videos') ed.append(mediaList(k, label, kind, max));
+    else if (kind === 'posts') ed.append(postList(k, label, max));
+  }
+  if (focusSel) { const f = ed.querySelector(focusSel); if (f) f.focus(); }
+}
+function mediaList(k, label, kind, max) {
+  const list = data[k] = data[k] || []; const box = h('fieldset', { style: 'border:0;padding:0;margin:.9rem 0 0' }, h('legend', { text: `${label} (${list.length} of ${max}), in the order shown on the site`, style: 'font-weight:600;padding:0' }));
+  list.forEach((it, i) => {
+    const thumb = kind === 'photos' ? h('img', { src: it.src, alt: '' }) : h('video', { src: it.src, muted: true, preload: 'metadata', 'aria-hidden': 'true' });
+    const alt = h('input', { type: 'text', id: `alt-${k}-${it.id}`, 'data-alt': k, 'data-i': i, value: it.alt || '' });
+    const btn = (a, t, dis) => h('button', { type: 'button', 'data-a': a, 'data-k': k, 'data-i': i, disabled: dis, 'aria-label': `${t} ${kind === 'photos' ? 'photo' : 'video'} ${i + 1}`, text: t });
+    const rep = h('label', { class: 'btn', style: 'font-weight:400;margin:0' }, 'Replace', h('input', { type: 'file', class: 'sr', 'data-rep': k, 'data-i': i, accept: LIMITS[k].types.join(',') }));
+    box.append(h('div', { class: 'item' }, thumb, h('div', {}, h('label', { for: alt.id, text: kind === 'photos' ? 'Describe the photo (for screen readers)' : 'Describe the video', style: 'margin:0 0 .2rem;font-weight:400' }), alt,
+      h('div', { class: 'row' }, btn('up', 'Move up', i === 0), btn('down', 'Move down', i === list.length - 1), rep, btn('rm', 'Remove')))));
+  });
+  const add = h('label', { class: 'btn', style: 'font-weight:400;margin-top:.5rem' }, `Add ${kind === 'photos' ? 'a photo' : 'a video'}`, h('input', { type: 'file', class: 'sr', 'data-add': k, accept: LIMITS[k].types.join(',') }));
+  if (list.length < max) box.append(add);
+  return box;
+}
+function postList(k, label, max) {
+  const list = data[k] = data[k] || []; const box = h('fieldset', { style: 'border:0;padding:0;margin:.9rem 0 0' }, h('legend', { text: `${label} (${list.length}), newest first`, style: 'font-weight:600;padding:0' }));
+  list.forEach((p, i) => {
+    const btn = (a, t, dis) => h('button', { type: 'button', 'data-a': a, 'data-k': k, 'data-i': i, disabled: dis, 'aria-label': `${t} post ${i + 1}`, text: t });
+    box.append(h('div', { class: 'item', style: 'grid-template-columns:1fr' }, h('label', { for: `pt-${p.id}`, text: 'Post title', style: 'margin:0' }), h('input', { type: 'text', id: `pt-${p.id}`, 'data-pt': i, value: p.title || '' }),
+      h('label', { for: `px-${p.id}`, text: 'Post text', style: 'margin:0' }), Object.assign(h('textarea', { id: `px-${p.id}`, 'data-px': i }), { value: p.text || '' }),
+      h('div', { class: 'row' }, btn('up', 'Move up', i === 0), btn('down', 'Move down', i === list.length - 1), btn('rm', 'Remove'))));
+  });
+  if (list.length < max) box.append(h('button', { type: 'button', 'data-a': 'addpost', 'data-k': k, text: 'Add a post' }));
+  return box;
+}
+
+function drawPreview() {
+  const pv = $('pv'); pv.replaceChildren();
+  const gal = (k) => (data[k] && data[k].length) ? h('div', { class: 'gal' }, data[k].map((p) => h('img', { src: p.src, alt: p.alt || '' }))) : null;
+  const vids = () => (data.videos || []).map((v) => h('video', { src: v.src, controls: true, 'aria-label': v.alt || 'Video' }));
+  const para = (head, txt) => txt ? [h('h4', { text: head }), h('p', { text: txt })] : [];
+  pv.append(h('h3', { text: data.title || '' }), h('p', { class: 'tag', text: data.tagline || '' }));
+  if (type === 'business') pv.append(gal('photos'), ...para('About us', data.about), ...para('Opening hours', data.hours), ...vids(), ...para('Contact', data.contact));
+  if (type === 'portfolio') pv.append(...para('About the work', data.bio), gal('photos'), ...vids(), ...para('Contact', data.contact));
+  if (type === 'journal') pv.append(gal('photos'), h('p', { text: data.intro || '' }), ...(data.posts || []).map((p) => h('div', { class: 'post' }, h('h4', { text: p.title }), h('p', { text: p.text }))));
+}
+
+$('type').addEventListener('change', (e) => pick(e.target.value));
+$('editor').addEventListener('input', (e) => { const t = e.target;
+  if (t.dataset.k && !t.dataset.a) data[t.dataset.k] = t.value;
+  else if (t.dataset.alt) data[t.dataset.alt][+t.dataset.i].alt = t.value;
+  else if (t.dataset.pt) data.posts[+t.dataset.pt].title = t.value;
+  else if (t.dataset.px) data.posts[+t.dataset.px].text = t.value;
+  touched(); drawPreview(); });
+$('editor').addEventListener('click', (e) => { const b = e.target.closest('button[data-a]'); if (!b) return;
+  const k = b.dataset.k, list = data[k], i = +b.dataset.i, a = b.dataset.a;
+  if (a === 'addpost') { list.unshift({ id: 'n' + (++uid) + Date.now(), title: '', text: '' }); touched(); drawEditor(); drawPreview(); return; }
+  if (a === 'rm') list.splice(i, 1); else { const j = a === 'up' ? i - 1 : i + 1; [list[i], list[j]] = [list[j], list[i]]; }
+  const keep = a === 'rm' ? null : `button[data-a="${a}"][data-k="${k}"][data-i="${a === 'up' ? i - 1 : i + 1}"]`;
+  touched(); drawEditor(keep); drawPreview(); if (a === 'rm') $('editor').querySelector('input,textarea,button')?.focus();
+  if (keep && !$('editor').querySelector(keep)) $('editor').querySelector(`button[data-k="${k}"][data-i="${a === 'up' ? i - 1 : i + 1}"]`)?.focus(); });
+$('editor').addEventListener('change', (e) => { const t = e.target; const k = t.dataset.add || t.dataset.rep; if (!k || !t.files[0]) return;
+  const f = t.files[0], lim = LIMITS[k];
+  if (!lim.types.includes(f.type)) { say(`${f.name}: not allowed. Use ${lim.types.map((x) => x.split('/')[1]).join(', ')}.`, 'bad'); t.value = ''; return; }
+  if (f.size > lim.max) { say(`${f.name} is larger than ${lim.max / 1048576} MB.`, 'bad'); t.value = ''; return; }
+  const item = { id: 'u' + (++uid) + Date.now(), file: f, src: URL.createObjectURL(f), alt: '', path: null };
+  if (t.dataset.add) data[k].push(item); else { const old = data[k][+t.dataset.i]; item.alt = old.alt; data[k][+t.dataset.i] = item; }
+  say(`${f.name} added. Describe it, then sign.`); touched(); drawEditor(); drawPreview(); });
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('frame').className = 'frame ' + b.dataset.w; }));
+
+// ---- signing: WebCrypto ECDSA P-256, key only in memory ----
+const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const canon = (v) => Array.isArray(v) ? '[' + v.map(canon).join(',') + ']' : (v && typeof v === 'object') ? '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}' : JSON.stringify(v);
+const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm' };
+$('mk').addEventListener('click', async () => {
+  key = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign', 'verify']);
+  const spki = await crypto.subtle.exportKey('spki', key.publicKey); window.demoPub = b64(spki);
+  say('Demo key made in memory (private half not extractable). Fingerprint sha256:' + hex(await crypto.subtle.digest('SHA-256', spki)).slice(0, 16), 'ok'); $('sign').disabled = false; });
+$('sign').addEventListener('click', async () => {
+  for (const k of ['photos', 'videos']) for (const it of data[k] || []) if (!(it.alt || '').trim()) { say(`Every photo and video needs a description before signing (${k}).`, 'bad'); return; }
+  const uploads = [], clean = JSON.parse(JSON.stringify(data, (k, v) => (k === 'src' || k === 'file') ? undefined : v));
+  for (const k of ['photos', 'videos']) for (let i = 0; i < (data[k] || []).length; i++) { const it = data[k][i]; if (!it.file) continue;
+    const dig = hex(await crypto.subtle.digest('SHA-256', await it.file.arrayBuffer())); const path = `uploads/${dig.slice(0, 16)}.${EXT[it.file.type]}`;
+    clean[k][i].path = path; uploads.push({ path, sha256: dig, bytes: it.file.size, type: it.file.type }); }
+  const body = { format: 'sws-cms-changeset/1', owner, site: SAMPLES[type].site, type, created: new Date().toISOString(), data: clean, uploads };
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key.privateKey, new TextEncoder().encode(canon(body)));
+  signed = { ...body, signature: { alg: 'ECDSA-P256-SHA256', encoding: 'p1363-base64', public_key_spki: window.demoPub, value: b64(sig) } };
+  $('out').textContent = JSON.stringify(signed, null, 2); $('out').hidden = false; $('dl').disabled = false; $('ver').disabled = false;
+  say(`Signed. ${uploads.length} new file(s) listed by hash. Nothing has left this page yet.`, 'ok'); });
+$('dl').addEventListener('click', () => { const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(signed, null, 2)], { type: 'application/json' })), download: 'changeset.json' }); document.body.append(a); a.click(); a.remove(); say('changeset.json downloaded. In the real flow it goes to the owner\'s vault.', 'ok'); });
+$('ver').addEventListener('click', async () => {
+  const { signature, ...body } = signed; const pub = await crypto.subtle.importKey('spki', Uint8Array.from(atob(signature.public_key_spki), (c) => c.charCodeAt(0)), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, Uint8Array.from(atob(signature.value), (c) => c.charCodeAt(0)), new TextEncoder().encode(canon(body)));
+  say(ok ? 'The signature matches the content.' : 'The signature does NOT match.', ok ? 'ok' : 'bad'); });
+load().catch(() => say('Could not load the demo content.', 'bad'));
+</script>
+</body>
+</html>

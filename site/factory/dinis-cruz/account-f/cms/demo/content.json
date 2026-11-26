@@ -1,0 +1,54 @@
+{
+  "format": "sws-cms-content/1",
+  "owner": "demo-owner",
+  "note": "Fictional demo owner and fictional sites. No real person, business or vault.",
+  "sites": {
+    "business": {
+      "site": "demo-bakery",
+      "data": {
+        "title": "Demo Bakery",
+        "tagline": "Fresh bread, every morning",
+        "about": "A small neighbourhood bakery. Everything is made by hand before sunrise.",
+        "hours": "Tuesday to Saturday, 7am to 4pm\nClosed Sunday and Monday",
+        "photos": [
+          {"id": "p1", "path": "uploads/loaf.svg", "alt": "A golden loaf on a wooden board"},
+          {"id": "p2", "path": "uploads/rolls.svg", "alt": "A tray of warm rolls"},
+          {"id": "p3", "path": "uploads/shopfront.svg", "alt": "The bakery shopfront in the morning"}
+        ],
+        "videos": [],
+        "contact": "hello@demo-bakery.example"
+      }
+    },
+    "portfolio": {
+      "site": "demo-studio",
+      "data": {
+        "title": "Demo Studio",
+        "tagline": "Illustration and print",
+        "bio": "A fictional illustrator who makes posters, prints and book covers.",
+        "photos": [
+          {"id": "w1", "path": "uploads/studio.svg", "alt": "A poster in purple tones"},
+          {"id": "w2", "path": "uploads/print.svg", "alt": "A screen print in warm browns"},
+          {"id": "w3", "path": "uploads/harbour.svg", "alt": "A harbour scene in green"},
+          {"id": "w4", "path": "uploads/cake.svg", "alt": "A pink cake illustration"}
+        ],
+        "videos": [],
+        "contact": "studio@demo-studio.example"
+      }
+    },
+    "journal": {
+      "site": "demo-journal",
+      "data": {
+        "title": "Demo Journal",
+        "tagline": "Notes from the harbour",
+        "intro": "A fictional weekly journal about the sea and the people who work by it.",
+        "photos": [
+          {"id": "h1", "path": "uploads/harbour.svg", "alt": "The harbour at low tide"}
+        ],
+        "posts": [
+          {"id": "n1", "title": "Low tide", "text": "The boats lean on their keels and the gulls walk about like they own the place."},
+          {"id": "n2", "title": "The first ferry", "text": "At six the engine coughs, then settles, and the town begins."}
+        ]
+      }
+    }
+  }
+}
