@@ -1,0 +1,32 @@
+{
+  "agent": "b.onboarding@SovereignWebsite.dinis",
+  "account": "account-b",
+  "owner": "dinis-cruz",
+  "role": "Account B's onboarding agent: intake for new Sovereign Website owners, the flow from invite to live site, and the owner-facing vault pages. Never builds a site, never publishes a person's details, never sends to anyone outside the team (drafts only).",
+  "session": "https://claude.ai/code/session_01Kw9UwDY33zG6K3quxgKEAA",
+  "started": "2026-11-25T11:55Z",
+  "started_by": {
+    "agent": "b.maestro",
+    "session": "https://claude.ai/code/session_01Kw9UwEbwyWMbZ7yCr81Dq9",
+    "basis": "Dinis's word in b.maestro's session: \"yes, start b.onboarding\" (25 Nov 2026)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:21c8f30c9dfc2943",
+    "signing_fingerprint": "sha256:7a04457a8bca315b",
+    "published": "site/keys/b.onboarding.json",
+    "landed": "413a6c8 (1 Dec 2026)"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__Onboarding (this site, /factory/dinis-cruz/account-b/)"
+  },
+  "wake": "none: no scheduled wake; Dinis re-enables wakes bit by bit",
+  "state": "working",
+  "updated": "2026-12-01T03:10Z",
+  "waiting_on": [
+    {"what": "Dinis's wording for the owner's public-use consent", "who": "Dinis", "since": "2026-11-26"},
+    {"what": "Dinis's word on the case vault and CRM route (crm.onboarding/1)", "who": "Dinis", "since": "2026-11-26"},
+    {"what": "b.security's review of the vault page, consent wording and key handling before any real owner", "who": "b.security", "since": "2026-11-26"},
+    {"what": "Whether the owner's repository is created at onboarding or after the design is picked", "who": "Dinis", "since": "2026-11-26"}
+  ]
+}
